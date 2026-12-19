@@ -1,0 +1,19 @@
+name: Ledger checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exercise the example service
+        run: |
+          python3 -I -B app.py &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          python3 -I -B check.py Checks.test_health
+          python3 -I -B check.py -v
