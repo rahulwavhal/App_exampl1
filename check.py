@@ -46,14 +46,22 @@ class Checks(unittest.TestCase):
 
     def test_functional(self):
         before = request()[1]
-        for body in ({"amount": -1}, {}, {"amount": False}, {"amount": 0.5}):
-            self.assertEqual(request("/entries", body), (422, before))
-            self.assertEqual(request(), (200, before))
+        invalid = ({"amount": -1}, {}, {"amount": False}, {"amount": True},
+                   {"amount": 0.5}, {"amount": None}, {"amount": "7"})
+        for body in invalid:
+            with self.subTest(body=body):
+                self.assertEqual(request("/entries", body), (422, before))
+                self.assertEqual(request(), (200, before))
 
     def test_regression(self):
-        before = request()[1]
-        self.assertEqual(request("/entries", {"amount": 0}), (201, before))
-        self.assertEqual(request(), (200, before))
+        # Exercise the whole sequence even when this test runs alone in Test.
+        initial = request()[1]
+        for amount, status, delta in ((7, 201, 7), (-1, 422, 7),
+                                      (0, 201, 7), (5, 201, 12)):
+            with self.subTest(amount=amount):
+                expected = initial + delta
+                self.assertEqual(request("/entries", {"amount": amount}), (status, expected))
+                self.assertEqual(request(), (200, expected))
 
 
 if __name__ == "__main__":
