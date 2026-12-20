@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "factory_version": "4.0",
+  "repository": "rahulwavhal/App_exampl1",
+  "technology": "python",
+  "regulatory": "non-gxp",
+  "risk": "low",
+  "data": "internal",
+  "adoption": "L3",
+  "min_approvers": 2,
+  "tools": [
+    "github-copilot"
+  ],
+  "version_scheme": "major.minor.batch",
+  "owner": "pilotledger-team",
+  "requirements": {
+    "source": "jira",
+    "project": "SCRUM",
+    "release": "demo-4.1"
+  },
+  "sonarqube": "pilotledger",
+  "registry": "pilotledger-packages",
+  "connections": {
+    "jira": "ref:pilotledger-jira",
+    "github": "ref:pilotledger-github",
+    "sonarqube": "ref:pilotledger-sonarqube",
+    "security": "ref:pilotledger-security",
+    "registry": "ref:pilotledger-registry",
+    "dev": "ref:pilotledger-dev",
+    "test": "ref:pilotledger-test"
+  },
+  "environments": {
+    "dev": {
+      "deploy": "pilotledger-dev",
+      "verify": [
+        "health",
+        "smoke",
+        "functional"
+      ]
+    },
+    "test": {
+      "deploy": "pilotledger-test",
+      "verify": [
+        "functional",
+        "regression"
+      ]
+    }
+  }
+}
